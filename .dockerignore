@@ -1,0 +1,39 @@
+<!-- Copy everything EXCEPT ignored files -->
+<!-- Python cache -->
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+<!-- creates temporary compiled files.not needed for running project,just junk files.
+So Docker ignores them to keep image clean. -->
+
+<!-- Virtual environment -->
+venv/
+env/
+.venv/
+<!-- local Python environment:Docker already creates its own environment. we don’t want to copy local system setup -->
+
+<!-- Database file (not needed in Docker PostgreSQL setup) -->
+db.sqlite3
+
+<!-- Git -->
+.git/
+.gitignore
+<!-- Docker does NOT need:commit history.version control data -->
+
+<!-- Django logs (optional) -->
+*.log
+<!-- Error logs / debug logs.changes every time,not needed inside container -->
+<!-- OS files -->
+.DS_Store
+Thumbs.db
+<!-- System files:.DS_Store:	Mac
+Thumbs.db:	Windows -->
+
+<!-- IDE files -->
+.vscode/
+.idea/
+
+<!-- Editor settings: VS Code config, PyCharm config
+different developers have different settings. not needed for running project -->

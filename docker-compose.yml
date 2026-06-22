@@ -1,0 +1,56 @@
+services:
+  #  Services:  Run these parts of my app as containers”
+  web:
+    #  my main Django project container
+    #  This service: runs Django project, starts server, handles requests
+
+    build: .
+    #  Build this service using Dockerfile in current folder
+    #   So Docker: reads Dockerfile , installs Python, installs requirements, creates image
+
+    command: python manage.py runserver 0.0.0.0:7000
+    #  Start Django server automatically inside container
+    # 0.0.0.0:8000: Make Django accessible outside container
+
+    ports:
+      - "7000:7000"
+      # - "8000:8000": Connect container to your computer browser
+
+    volumes:
+      - .:/app
+        # Sync your project files with Docker
+        # Simple explanation: You edit code in VS Code, Docker sees changes instantly ,Django reloads automatically
+
+    depends_on:
+      - db
+      #  Start database first, then Django
+      
+
+  db:
+    image: postgres:15
+    # db: This is your database container.Instead of installing PostgreSQL on your system, Docker runs it for you.
+    # image: postgres:15: Use official PostgreSQL version 15 image. You are not building it — Docker downloads it.
+
+    environment:
+      POSTGRES_DB: homeservice_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: test123@
+
+      # environment:Set database settings automatically
+      # POSTGRES_DB: taskflow_db: Creates database name
+      # POSTGRES_USER: postgres: Database username
+      # POSTGRES_PASSWORD: postgres: Database password
+
+    ports:
+      - "5433:5432"
+        # Allows you to connect database from: Django or external tools (like pgAdmin)
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+        # postgres_data:   	Docker storage area
+        # /var/lib/postgresql/data:	PostgreSQL internal data folder
+
+volumes:
+  postgres_data:
+  # Create a storage space for PostgreSQL data
